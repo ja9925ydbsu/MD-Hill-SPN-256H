@@ -1,0 +1,7 @@
+{
+  "source": "MD-Hill-SPN-256H manuscript, Appendix A.3",
+  "rounds": 12,
+  "master_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "ciphertext": "12a784000620de2e8c84ac8763be4f2ec7a12e84bc2b7faffd70022bc7d76a39"
+}
