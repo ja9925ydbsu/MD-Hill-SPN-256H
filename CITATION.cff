@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+type: software
+title: "MD-Hill-SPN-256H"
+version: "1.0.0"
+authors:
+  - family-names: Coggins
+    given-names: Porter E.
+    name-suffix: III
+    affiliation: Bemidji State University
+license: MIT
+keywords:
+  - Hill cipher
+  - substitution-permutation network
+  - Cauchy matrices
+  - active S-box bounds
+references:
+  - type: article
+    title: "Multidimensional Hill Cipher Substitution–Permutation Network"
+    authors:
+      - family-names: Coggins
+        given-names: Porter E.
+        name-suffix: III
+    doi: 10.3390/jcp6030104
+    year: 2026

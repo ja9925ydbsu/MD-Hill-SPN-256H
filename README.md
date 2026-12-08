@@ -1,0 +1,36 @@
+![MD-Hill-SPN-256H, four progressively wider matrix tiers separated by bytewise substitution](assets/hierarchy.svg)
+
+# MD-Hill-SPN-256H
+
+Reproducibility artifact for Porter E. Coggins III’s manuscript *A Hierarchical Hill-Matrix Substitution–Permutation Network with Provable Active S-Box Bounds*. This research construction revisits [the earlier multidimensional Hill SPN](https://doi.org/10.3390/jcp6030104). It supplies an explicit sufficient condition for matrix nonsingularity, separates consecutive mixing tiers with nonlinear layers, and derives activity guarantees from branch numbers.
+
+## Reviewer quick start
+
+Run from the repository root with Python 3.10 or later. The reference, verification suite, and benchmark use only the standard library.
+
+```sh
+python -m unittest discover -s tests -v
+python -m mdhill.bounds
+python -m mdhill.benchmark --blocks 100 --repeats 5 > benchmark.json
+```
+
+The tests cover Appendix A encryption and decryption, matrix inverses, input validation, and deterministic round trips across depths. The bound command emits CSV. The benchmark emits JSON with configuration, platform, median and individual timing samples. It times warm key expansion and block operations separately and excludes corpus generation, fixed matrix initialization and password derivation. Report the CPU and execution conditions with published timings.
+
+| Artifact | Purpose |
+|---|---|
+| [Analysis](docs/security-analysis.md) | Branch numbers, trail derivation, and scope |
+| [Reference](mdhill/reference.py) | 32-byte block and raw-key encryption and decryption |
+| [Appendix A vector](vectors/appendix-a.json) | Manuscript known-answer test |
+| [Provenance](docs/provenance.md) | Upstream revisions and adaptation details |
+| [Release notes](RELEASE_NOTES.md) | v1.0.0 contents and outstanding research |
+| [Citation](CITATION.cff) | Software citation metadata |
+
+## Design and scope
+
+Each round has four substitution layers separated by nested contiguous 4-, 8-, and 16-byte mixes, followed by a full-width 32-byte mix and round-key XOR. The terminal round omits the full-width mix. The state field uses polynomial 0x11B, and the byte substitution follows FIPS 197. The raw 32-byte key is expanded by HMAC-SHA-256 over ASCII `MDH256H-RK` followed by the two-byte big-endian round index. Initial whitening uses index zero.
+
+The count-only analysis gives at least 22, 61, 145, and 481 active S-boxes over one, two, four, and twelve rounds. These are lower bounds on individual trail activity. The reference implementation is for research and reproducibility. It uses table lookups, and full-cipher security and side-channel resistance remain open. The manuscript’s optional password derivation is outside this raw-key artifact.
+
+## Citation and archival release
+
+Use the author and version in [CITATION.cff](CITATION.cff). Archive the exact versioned source release and record the version-specific DOI after deposit. The DOI already in the citation file identifies the prior paper.
