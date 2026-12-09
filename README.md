@@ -33,4 +33,4 @@ The count-only analysis gives at least 22, 61, 145, and 481 active S-boxes over 
 
 ## Citation and archival release
 
-Use the author and version in [CITATION.cff](CITATION.cff). Archive the exact versioned source release and record the version-specific DOI after deposit. The DOI already in the citation file identifies the prior paper.
+Cite this software with the metadata in [CITATION.cff](CITATION.cff). Version 1.0.0 is archived on Zenodo under [10.5281/zenodo.25026236](https://doi.org/10.5281/zenodo.25026236). The `references` entry in the citation file, [10.3390/jcp6030104](https://doi.org/10.3390/jcp6030104), identifies the prior paper.
