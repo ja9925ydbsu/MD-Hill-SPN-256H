@@ -1,3 +1,12 @@
+# Unreleased (planned v1.1.0)
+
+Additions for the manuscript revision.
+
+- Adds `mdhill.milp`, a support-aware MILP that raises the two-, four- and twelve-round active S-box bounds to 71, 172 and 580 (optional dependency: `requirements-milp.txt`).
+- Adds `mdhill.structure`, which checks the scalar-square property of the tier matrices (Proposition 1), the byte-translation symmetry and its weak-key relation (Proposition 2), and optionally the S-box maxima.
+- Adds tests for both propositions and a CI job that asserts the MILP values.
+- Updates the analysis notes and README.
+
 # v1.0.0
 
 Initial reviewer artifact for MD-Hill-SPN-256H.
