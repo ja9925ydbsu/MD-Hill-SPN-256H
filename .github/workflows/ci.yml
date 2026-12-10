@@ -15,4 +15,15 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python -m mdhill.bounds
+      - run: python -m mdhill.structure
       - run: python -m mdhill.benchmark --blocks 2 --repeats 1
+  support-aware-bounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-milp.txt
+      - run: python -m mdhill.milp --check
+      - run: python -m mdhill.milp 1 2 --no-fix --check

@@ -35,8 +35,26 @@ Inductively, D_k(v) is the least total weight of any feasible prefix ending at v
 
 The maximum S-box differential table probability is 2⁻⁶. With A active S-boxes the product of local probabilities is bounded by 2^(-6A). Interpreting the product as a characteristic probability requires an appropriate probability model. Independence of hypothetical round keys alone does not randomize each internal substitution layer. The maximum absolute S-box correlation is 2⁻³, yielding 2^(-3A) for a single linear trail contribution. Differential probabilities and linear hull correlations can collect many trail contributions. The table gives neither a full-cipher security level nor a minimum secure round count.
 
+## Support-aware bound
+
+The recurrence above constrains only layer totals. The 4-, 8- and 16-byte tiers act on separate blocks, so a pattern that touches several blocks must satisfy the branch-number constraint in each block it touches. `python -m mdhill.milp` models byte positions directly: binary x[k][p] marks byte p active at S-layer k, and for each block of a tier a binary d marks the block active, with x ≤ d on both sides and the sum of input and output activity at least (n+1)d. Each M_n is MDS, so any block pattern meeting this constraint is realizable by the matrix on its own; the model still ignores value consistency across layers and S-box transitions, so its optimum remains a lower bound. HiGHS 1.16.1 proves each value optimal (zero gap).
+
+| Rounds | Count-only | Support-aware | Differential weight | Linear weight |
+|---:|---:|---:|---:|---:|
+| 1 | 22 | 22 | 132 | 66 |
+| 2 | 61 | 71 | 426 | 213 |
+| 3 | 103 | 121 | 726 | 363 |
+| 4 | 145 | 172 | 1032 | 516 |
+| 6 | 229 | 274 | 1644 | 822 |
+| 8 | 313 | 376 | 2256 | 1128 |
+| 12 | 481 | 580 | 3480 | 1740 |
+
+## Matrix structure and translation symmetry
+
+Because n is a power of two and j < n, n + j = n ⊕ j, so M_n[i][j] = (n ⊕ i ⊕ j)⁻¹: each tier is a Hadamard–Cauchy (XOR-convolution) matrix. Its square is c_n² I, where c_n is the XOR of the first row (c = 0x33, 0x3D, 0x19, 0xA9; c² = 0x72, 0x26, 0x5A, 0xB7), so M_n⁻¹ = c_n⁻² M_n. The same structure makes every layer commute with the byte translations π_t(s)[p] = s[p ⊕ t]. Key addition commutes with π_t only for keys fixed by π_t, so round keys all fixed by some π_t (t ≠ 0) give E(K, π_t(P)) = π_t(E(K, P)). For HMAC-derived round keys this weak-key class has probability at most 31 · 2⁻¹⁶⁶⁴, but the design has no round constants, so the key schedule is the only mechanism that breaks the symmetry. `python -m mdhill.structure` checks both propositions.
+
 ## Open questions
 
-The coordinates make each block matrix an XOR convolution. Its square is a nonzero scalar multiple of the identity because paired off-diagonal terms cancel in characteristic two. This symmetry survives at the linear-layer level. Analysis of the keyed construction must account for its nonlinear layers and round keys.
+Round constants outside every subspace fixed by a translation would remove the cipher's reliance on the key schedule to break the symmetry above.
 
-A matched-cost study should compare the hierarchy with collapsed-tier and full-width alternatives, recording substitution depth, field operations and endpoints. Support-aware analysis, integral behavior, algebraic degree, and related-key behavior remain open. The proof above addresses activity only. Matrix inversion tests and benchmarks provide implementation checks.
+A matched-cost study should compare the hierarchy with collapsed-tier and full-width alternatives, recording substitution depth, field operations and endpoints. Integral behavior, algebraic degree, and related-key behavior remain open. The proof above addresses activity only. Matrix inversion tests and benchmarks provide implementation checks.
