@@ -27,6 +27,21 @@ The support-aware bounds need one optional solver package:
 ```sh
 python -m pip install -r requirements-milp.txt
 python -m mdhill.milp --check
+python -m mdhill.orders --check
+```
+
+Two further standard-library checks cover the one-round characteristic and the two-round impossible differential:
+
+```sh
+python -m mdhill.trail
+python -m mdhill.impossible
+```
+
+A table-based C implementation checks the Appendix A vector and compares throughput with OpenSSL AES-256. Its table lookups depend on secret data, so it is not constant time:
+
+```sh
+gcc -O3 -march=native -o mdhill c/mdhill.c -lcrypto
+./mdhill
 ```
 
 The tests cover Appendix A encryption and decryption, matrix inverses, input validation, and deterministic round trips across depths. The structure command checks Propositions 1 and 2 (scalar matrix squares and byte-translation symmetry); add `--sbox` for the S-box difference, Walsh and boomerang maxima. The MILP command reproduces the support-aware bounds and optimal activity profiles and, with `--check`, asserts the manuscript's values. The bound command emits CSV. The benchmark emits JSON with configuration, platform, median and individual timing samples. It times warm key expansion and block operations separately and excludes corpus generation, fixed matrix initialization and password derivation. Report the CPU and execution conditions with published timings.
@@ -37,6 +52,11 @@ The tests cover Appendix A encryption and decryption, matrix inverses, input val
 | [Structure checks](mdhill/structure.py) | Propositions 1 and 2, S-box maxima |
 | [Support-aware bounds](mdhill/milp.py) | MILP active S-box bounds (optional solver) |
 | [Figures](figures/) | Manuscript Figures 1–3 (PDF, SVG, PNG) and the script that draws them |
+| [Tier orders](mdhill/orders.py) | Bounds for all 24 orders of the four tiers |
+| [Characteristic](mdhill/trail.py) | One-round characteristic attaining 22 active S-boxes |
+| [Impossible differential](mdhill/impossible.py) | Sampling check of the two-round impossible differential |
+| [C implementation](c/mdhill.c) | Table-based encryption and benchmark against AES-256 |
+| [Extended vectors](vectors/extended.json) | Ciphertexts for 1–12 rounds, round-1 states and round keys |
 | [Reference](mdhill/reference.py) | 32-byte block and raw-key encryption and decryption |
 | [Appendix A vector](vectors/appendix-a.json) | Manuscript known-answer test |
 | [Provenance](docs/provenance.md) | Upstream revisions and adaptation details |

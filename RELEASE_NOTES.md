@@ -1,4 +1,15 @@
-# Unreleased
+# Unreleased (planned v1.2.0)
+
+Additions for the manuscript revision.
+
+- Adds `mdhill.orders`, which computes the count-only and support-aware bounds for all 24 orders of the four tiers.
+- Adds `mdhill.trail`, which checks a one-round characteristic with 22 active S-boxes, showing that the one-round bound is attained.
+- Adds `mdhill.impossible`, which samples both halves of the two-round impossible differential.
+- Adds `c/mdhill.c`, a table-based C implementation that checks the Appendix A vector and benchmarks against OpenSSL AES-256.
+- Adds `vectors/extended.json` (ciphertexts for 1–12 rounds, round-1 states and round keys) with tests.
+- Corrects the analysis notes on round constants, which matter only for a lighter key schedule.
+- Adds an optional tier-order argument to `mdhill.milp.solve`; the default is unchanged.
+
 
 - Adds `figures/make_figures.py` and the generated manuscript Figures 1–3 (vector PDF and SVG, 300 dpi PNG). The script checks the Figure 3 activity profiles against `mdhill.bounds` and `mdhill.milp` before drawing.
 - Adds a CI job that regenerates the figures (optional dependency: `requirements-figures.txt`).
