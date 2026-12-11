@@ -51,10 +51,22 @@ The recurrence above constrains only layer totals. The 4-, 8- and 16-byte tiers 
 
 ## Matrix structure and translation symmetry
 
-Because n is a power of two and j < n, n + j = n ⊕ j, so M_n[i][j] = (n ⊕ i ⊕ j)⁻¹: each tier is a Hadamard–Cauchy (XOR-convolution) matrix. Its square is c_n² I, where c_n is the XOR of the first row (c = 0x33, 0x3D, 0x19, 0xA9; c² = 0x72, 0x26, 0x5A, 0xB7), so M_n⁻¹ = c_n⁻² M_n. The same structure makes every layer commute with the byte translations π_t(s)[p] = s[p ⊕ t]. Key addition commutes with π_t only for keys fixed by π_t, so round keys all fixed by some π_t (t ≠ 0) give E(K, π_t(P)) = π_t(E(K, P)). For HMAC-derived round keys this weak-key class has probability at most 31 · 2⁻¹⁶⁶⁴, but the design has no round constants, so the key schedule is the only mechanism that breaks the symmetry. `python -m mdhill.structure` checks both propositions.
+Because n is a power of two and j < n, n + j = n ⊕ j, so M_n[i][j] = (n ⊕ i ⊕ j)⁻¹: each tier is a Hadamard–Cauchy (XOR-convolution) matrix. Its square is c_n² I, where c_n is the XOR of the first row (c = 0x33, 0x3D, 0x19, 0xA9; c² = 0x72, 0x26, 0x5A, 0xB7), so M_n⁻¹ = c_n⁻² M_n. The same structure makes every layer commute with the byte translations π_t(s)[p] = s[p ⊕ t]. Key addition commutes with π_t only for keys fixed by π_t, so round keys all fixed by some π_t (t ≠ 0) give E(K, π_t(P)) = π_t(E(K, P)). For HMAC-derived round keys this weak-key class has probability at most 31 · 2⁻¹⁶⁶⁴. Round constants would not lower that probability, because independent uniform round keys K_r ⊕ RC_r are fixed by π_t equally often. They matter only for a schedule with related round keys: if every round key equalled K, each of the 2¹²⁸ keys fixed by some π_t would be weak, and constants with RC₁ ⊕ RC₀ = (0, 1, …, 31) remove them all, since that vector is fixed by no π_t with t ≠ 0. `python -m mdhill.structure` checks both propositions.
+
+## Tightness at one round
+
+The one-round bound is attained. `python -m mdhill.trail` checks a differential characteristic with activity pattern (1, 4, 8, 9): every difference propagates through M4, M8 and M16 as listed, every S-box transition has a nonzero difference distribution table entry, and the characteristic has probability 2⁻¹³⁸ (22 active S-boxes allow at most 2⁻¹³²). Whether the two-round bound of 71 is attained is open.
+
+## Tier orders
+
+Every order of the four tiers costs 1920 multiplications per round. `python -m mdhill.orders --check` computes both bounds for all 24 orders. Over four rounds the support-aware bound ranges from 165 to 234; the increasing order studied here gives 172, and six orders give fewer. The best orders, such as 16-8-32-4, give 234 over four rounds and 702 over twelve, against 172 and 580. The increasing order is kept because it is the multidimensional Hill hierarchy whose behavior the project studies, not because it is optimal.
+
+## Two-round impossible differential
+
+In the two-round cipher (second round without M32), a one-byte plaintext difference never yields a nonzero ciphertext difference that is zero on one 16-byte half. Forward, the difference stays inside its 16-byte half up to the input of M32, so that input has at most 16 active bytes. Backward, zero on one half survives the inverse of round 2 down to the output of M32, so its input has at least 33 − 16 = 17 active bytes, a contradiction. `python -m mdhill.impossible` samples both halves.
 
 ## Open questions
 
-Round constants outside every subspace fixed by a translation would remove the cipher's reliance on the key schedule to break the symmetry above.
+Round constants of the kind described above are needed only if the HMAC schedule is replaced by a lighter one.
 
-A matched-cost study should compare the hierarchy with collapsed-tier and full-width alternatives, recording substitution depth, field operations and endpoints. Integral behavior, algebraic degree, and related-key behavior remain open. The proof above addresses activity only. Matrix inversion tests and benchmarks provide implementation checks.
+A matched-cost study should compare the hierarchy with collapsed-tier and full-width alternatives, recording substitution depth, field operations and endpoints. Longer impossible and truncated differentials, integral behavior, algebraic degree, and related-key behavior remain open. The proof above addresses activity only. Matrix inversion tests and benchmarks provide implementation checks.

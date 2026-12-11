@@ -1,0 +1,111 @@
+{
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "reduced_round_ciphertexts": [
+    {
+      "rounds": 1,
+      "ciphertext": "46b1d7c057b52188e624a11468e0dbc01639be62c348a5b773f893eb8b531aed"
+    },
+    {
+      "rounds": 2,
+      "ciphertext": "9a614e685aa99c268f48bc8790f0e85600fec185f8d8ef9a102e2ddc82ef1553"
+    },
+    {
+      "rounds": 3,
+      "ciphertext": "3b65b02088657445ac8ba4765a5d269c1dbed4fd71370145d42fe90651c108a6"
+    },
+    {
+      "rounds": 4,
+      "ciphertext": "8037fbb0c32fe3fb821cb48ccb05c8a6b9652d2b702f346ebbde73cb719e28af"
+    },
+    {
+      "rounds": 5,
+      "ciphertext": "fb9a4f98ebe1d82d072d87a8a263ebbfed85b8a58bf369caab930e0373195a7b"
+    },
+    {
+      "rounds": 6,
+      "ciphertext": "72a57ede81f80551cac2b66ffe277b4425ae6ba3c6719e5aaffafd5669663253"
+    },
+    {
+      "rounds": 7,
+      "ciphertext": "0c4a56883d274768720e69caa4d19fd12a0595d37fea28ac4f6b7903305408f5"
+    },
+    {
+      "rounds": 8,
+      "ciphertext": "89158e3c61ac5749b0ddc1a8fdd23e17a695df49b93c324112f650edfbf85803"
+    },
+    {
+      "rounds": 9,
+      "ciphertext": "1a8799ec532b88d5e12d5b26877085d224d6a11240f9c2ef8e073ce3ce85d62b"
+    },
+    {
+      "rounds": 10,
+      "ciphertext": "e80366ebefa587713bb277aacb2e7703e5e73f0d85f7f28c9fb3519f8a9de841"
+    },
+    {
+      "rounds": 11,
+      "ciphertext": "d37f4797149aa147e5bdef8bb4f192662de6323ea438f468526908883878df14"
+    },
+    {
+      "rounds": 12,
+      "ciphertext": "12a784000620de2e8c84ac8763be4f2ec7a12e84bc2b7faffd70022bc7d76a39"
+    }
+  ],
+  "round_1_states": [
+    {
+      "step": "after K0 whitening",
+      "state": "3d2b1a79f6b31742b2956bc4e909c1a4788b707fa51d4584f29fcbf6b5783970"
+    },
+    {
+      "step": "after S (before M4)",
+      "state": "27f1a2b6426df02c372a7f1c1e017849bc3d51d206a46e5f89db1f42d5bc1251"
+    },
+    {
+      "step": "after M4",
+      "state": "6e6fe8132557bd218deb879b0568790751c59664bde407fe2a79a5ecdfd578ad"
+    },
+    {
+      "step": "after S (before M8)",
+      "state": "9fa89b7d3f5b7afd5de917146b45b6c5d1a690437a69c5bbe5b606ce9e03bc95"
+    },
+    {
+      "step": "after M8",
+      "state": "647163b314e33c681a3cff149ed228b1ceba3c4844050ff0b98d6fae24500e2e"
+    },
+    {
+      "step": "after S (before M16)",
+      "state": "43a3fb6dfa11eb45a2eb16fa0bb534c88bf4eb521b6b768c565da8e43653ab31"
+    },
+    {
+      "step": "after M16",
+      "state": "e2713e962ff6e217207aff702b4baac971f09ed85b3f936d26a680e517999f65"
+    },
+    {
+      "step": "after S (before M32)",
+      "state": "98a3b290154298f0b7da1651f1b3acdda38c0b613975dc3cf724cdd9f0eedb4d"
+    },
+    {
+      "step": "after M32",
+      "state": "37c9b85df3ab454e8320e28f5523e012649e53753359f200915a1d6f4e85a9a8"
+    },
+    {
+      "step": "after K1 (end of round 1)",
+      "state": "e9dbdd0db15cfc36d2de55cacc70970fd12be676c9648b8b1586435d35386808"
+    }
+  ],
+  "round_keys": [
+    "3d2a187af2b61145ba9c61cfe504cfab689a626cb1085393ea86d1eda965276f",
+    "de12655042f7b97851feb7459953771db5b5b503fa3d798b84dc5e327bbdc1a0",
+    "398c21c726dcdb56a1c4c02dd86c451c4ec719661a4a644c55ac31cdd45e2d3d",
+    "4b456d44d6742fbfdc6fd606c528c9a00298be7b3037af232260c829203e3334",
+    "f8dd3541524c876efb7d5d20797ac14bd1dc1f4a4d8d6678904b112831c93e48",
+    "e3e7ab00918fcf39dc49e047b9cee5045b4b7c8a10e792236e6afe35d266bf8b",
+    "6fb899061cc8a9a7ea893b54fce38da0a05d2629579ccf2bb3cb61cc1466b78a",
+    "dfaa95d1b3aa3ec265c7dc8a25034c9bc25afd10e1b20221f844f93442bf9b62",
+    "da5f743db6589e1a22dc8cac4ae3439059ab604f51253d57af7a066241ec6ed9",
+    "b6730fc32cd5f91da21dc95aee9a19f527a6ed1a09ef51616ac35f2a0d8d78dd",
+    "98f84f0d47d93fcbee90416a441bd515dd08cb1cb6fffff74542141928f26e36",
+    "c7d8e9f93d034748600f8565afbd45870f0d1018ab076b9bbd8a5c168d726356",
+    "86374330372ad75d2ca77af67356bb8a82ae105a86796e4d1256a30fa5947369"
+  ]
+}

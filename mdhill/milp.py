@@ -19,7 +19,7 @@ TIERS = (4, 8, 16, 32)
 EXPECTED = {1: 22, 2: 71, 3: 121, 4: 172, 6: 274, 8: 376, 12: 580}
 
 
-def solve(rounds, time_limit=1800.0, fix_first_byte=True):
+def solve(rounds, time_limit=1800.0, fix_first_byte=True, tiers=TIERS):
     import highspy
     import numpy as np
 
@@ -42,7 +42,7 @@ def solve(rounds, time_limit=1800.0, fix_first_byte=True):
 
     x = [[var() for _ in range(32)] for _ in range(layers)]
     for k in range(layers - 1):
-        n = TIERS[k % 4]
+        n = tiers[k % 4]
         for start in range(0, 32, n):
             d = var()
             block = range(start, start + n)
