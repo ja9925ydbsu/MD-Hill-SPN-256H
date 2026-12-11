@@ -1,4 +1,9 @@
-# Unreleased (planned v1.1.0)
+# Unreleased
+
+- Adds `figures/make_figures.py` and the generated manuscript Figures 1–3 (vector PDF and SVG, 300 dpi PNG). The script checks the Figure 3 activity profiles against `mdhill.bounds` and `mdhill.milp` before drawing.
+- Adds a CI job that regenerates the figures (optional dependency: `requirements-figures.txt`).
+
+# v1.1.0
 
 Additions for the manuscript revision.
 
