@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using this metadata."
 type: software
 title: "MD-Hill-SPN-256H"
-version: "1.0.0"
-doi: 10.5281/zenodo.25026236
+version: "1.2.0"
+doi: 10.5281/zenodo.25026235
 authors:
   - family-names: Coggins
     given-names: Porter E.
