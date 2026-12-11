@@ -40,8 +40,8 @@ python -m mdhill.impossible
 A table-based C implementation checks the Appendix A vector and compares throughput with OpenSSL AES-256. Its table lookups depend on secret data, so it is not constant time:
 
 ```sh
-gcc -O3 -march=native -o mdhill c/mdhill.c -lcrypto
-./mdhill
+gcc -O3 -march=native -o mdhill-c c/mdhill.c -lcrypto
+./mdhill-c
 ```
 
 The tests cover Appendix A encryption and decryption, matrix inverses, input validation, and deterministic round trips across depths. The structure command checks Propositions 1 and 2 (scalar matrix squares and byte-translation symmetry); add `--sbox` for the S-box difference, Walsh and boomerang maxima. The MILP command reproduces the support-aware bounds and optimal activity profiles and, with `--check`, asserts the manuscript's values. The bound command emits CSV. The benchmark emits JSON with configuration, platform, median and individual timing samples. It times warm key expansion and block operations separately and excludes corpus generation, fixed matrix initialization and password derivation. Report the CPU and execution conditions with published timings.

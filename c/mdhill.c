@@ -7,8 +7,8 @@
  * integer. Table lookups depend on secret data: this code is NOT constant time
  * and is intended only for correctness checks and throughput measurement.
  *
- * Build:  gcc -O3 -march=native -o mdhill mdhill.c -lcrypto
- * Run:    ./mdhill            (checks the Appendix A vector, then benchmarks)
+ * Build:  gcc -O3 -march=native -o mdhill-c c/mdhill.c -lcrypto
+  * Run:    ./mdhill-c          (checks the Appendix A vector, then benchmarks)
  */
 #include <stdint.h>
 #include <stdio.h>
