@@ -44,5 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update && sudo apt-get install -y libssl-dev
-      - run: gcc -O3 -Wall -o mdhill-c c/mdhill.c -lcrypto
+      - run: gcc -O3 -Wall -Wextra -std=c99 -o mdhill-c c/mdhill.c
       - run: ./mdhill-c
+      - run: gcc -O3 -Wall -DWITH_OPENSSL -o mdhill-c-openssl c/mdhill.c -lcrypto
+      - run: ./mdhill-c-openssl

@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 benchmark.json
 mdhill-c
+mdhill-c-openssl

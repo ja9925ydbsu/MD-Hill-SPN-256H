@@ -1,3 +1,7 @@
+# Unreleased (planned v1.3.0)
+
+- The C implementation no longer needs OpenSSL: HMAC-SHA-256 is built in, so `gcc c/mdhill.c` works anywhere, including online compilers. Building with `-DWITH_OPENSSL -lcrypto` restores the OpenSSL AES-256 comparison. The cipher and its outputs are unchanged.
+
 # v1.2.0
 
 Additions for the manuscript revision.

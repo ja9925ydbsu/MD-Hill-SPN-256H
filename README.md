@@ -37,10 +37,17 @@ python -m mdhill.trail
 python -m mdhill.impossible
 ```
 
-A table-based C implementation checks the Appendix A vector and compares throughput with OpenSSL AES-256. Its table lookups depend on secret data, so it is not constant time:
+A table-based C implementation checks the Appendix A vector and measures throughput. Its table lookups depend on secret data, so it is not constant time. It needs no outside library, so it also runs in online compilers such as OneCompiler (paste in the file):
 
 ```sh
-gcc -O3 -march=native -o mdhill-c c/mdhill.c -lcrypto
+gcc -O3 -march=native -o mdhill-c c/mdhill.c
+./mdhill-c
+```
+
+To add the comparison with OpenSSL AES-256 used in the manuscript, install OpenSSL (`libssl-dev` on Debian or Ubuntu) and build with:
+
+```sh
+gcc -O3 -march=native -DWITH_OPENSSL -o mdhill-c c/mdhill.c -lcrypto
 ./mdhill-c
 ```
 
